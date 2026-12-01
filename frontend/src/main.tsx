@@ -1,0 +1,25 @@
+/**
+ * Author                : DINESHKUMAR A
+ * Created Date          : 01st DEC, 2026
+ * Last Date Modified    : 01st DEC, 2026
+ * Last Modified By      : DINESHKUMAR A
+ * Description           : Application entry point.
+ */
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+import App from '@/App'
+import '@/styles/index.css'
+
+const rootElement = document.getElementById('root')
+
+if (!rootElement) {
+  throw new Error('Root element "#root" was not found in index.html.')
+}
+
+createRoot(rootElement).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

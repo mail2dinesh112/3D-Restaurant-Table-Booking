@@ -1,0 +1,236 @@
+{
+  "scene": {
+    "name": "Modern Casual Restaurant",
+    "floors": 1,
+    "dimensions": {
+      "width": 24,
+      "depth": 18,
+      "wallHeight": 4.2
+    },
+    "camera": {
+      "startPosition": [0, 1.65, 7.8],
+      "startRotation": [0, 0, 0],
+      "eyeHeight": 1.65
+    }
+  },
+  "tables": [
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000001",
+      "tableNumber": "T01",
+      "capacity": 4,
+      "shape": "square",
+      "position": [-8, 0, -6],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000002",
+      "tableNumber": "T02",
+      "capacity": 2,
+      "shape": "round",
+      "position": [-8, 0, -3.6],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000003",
+      "tableNumber": "T03",
+      "capacity": 4,
+      "shape": "square",
+      "position": [-8, 0, -1.2],
+      "rotation": 0.7854
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000004",
+      "tableNumber": "T04",
+      "capacity": 6,
+      "shape": "rectangle",
+      "position": [-8, 0, 1.2],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000005",
+      "tableNumber": "T05",
+      "capacity": 2,
+      "shape": "round",
+      "position": [-8, 0, 3.6],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000006",
+      "tableNumber": "T06",
+      "capacity": 4,
+      "shape": "square",
+      "position": [-8, 0, 6],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000007",
+      "tableNumber": "T07",
+      "capacity": 2,
+      "shape": "round",
+      "position": [-4, 0, -6],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000008",
+      "tableNumber": "T08",
+      "capacity": 4,
+      "shape": "square",
+      "position": [-4, 0, -3.6],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000009",
+      "tableNumber": "T09",
+      "capacity": 6,
+      "shape": "rectangle",
+      "position": [-4, 0, -1.2],
+      "rotation": 1.5708
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000010",
+      "tableNumber": "T10",
+      "capacity": 2,
+      "shape": "round",
+      "position": [-4, 0, 1.2],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000011",
+      "tableNumber": "T11",
+      "capacity": 4,
+      "shape": "square",
+      "position": [-4, 0, 3.6],
+      "rotation": 0.7854
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000012",
+      "tableNumber": "T12",
+      "capacity": 6,
+      "shape": "rectangle",
+      "position": [-4, 0, 6],
+      "rotation": 1.5708
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000013",
+      "tableNumber": "T13",
+      "capacity": 4,
+      "shape": "square",
+      "position": [4, 0, -6],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000014",
+      "tableNumber": "T14",
+      "capacity": 6,
+      "shape": "rectangle",
+      "position": [4, 0, -3.6],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000015",
+      "tableNumber": "T15",
+      "capacity": 2,
+      "shape": "round",
+      "position": [4, 0, -1.2],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000016",
+      "tableNumber": "T16",
+      "capacity": 4,
+      "shape": "square",
+      "position": [4, 0, 1.2],
+      "rotation": 0
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000017",
+      "tableNumber": "T17",
+      "capacity": 6,
+      "shape": "rectangle",
+      "position": [4, 0, 3.6],
+      "rotation": 1.5708
+    },
+    {
+      "id": "7db09ba8-48ad-4b35-9b71-000000000018",
+      "tableNumber": "T18",
+      "capacity": 2,
+      "shape": "round",
+      "position": [4, 0, 6],
+      "rotation": 0
+    }
+  ],
+  "colliders": [
+    { "id": "back-wall", "type": "box", "position": [0, 2.1, -8.95], "size": [24, 4.2, 0.3] },
+    { "id": "left-wall", "type": "box", "position": [-11.95, 2.1, 0], "size": [0.3, 4.2, 18] },
+    { "id": "right-wall", "type": "box", "position": [11.95, 2.1, 0], "size": [0.3, 4.2, 18] },
+    {
+      "id": "entrance-left-wall",
+      "type": "box",
+      "position": [-6.75, 2.1, 8.95],
+      "size": [10.5, 4.2, 0.3]
+    },
+    {
+      "id": "entrance-right-wall",
+      "type": "box",
+      "position": [6.75, 2.1, 8.95],
+      "size": [10.5, 4.2, 0.3]
+    },
+    {
+      "id": "reception-counter",
+      "type": "box",
+      "position": [-9.2, 0.65, 7.5],
+      "size": [3.2, 1.3, 1.1]
+    }
+  ],
+  "windows": [
+    {
+      "id": "left-window-north",
+      "wall": "left",
+      "position": [-11.78, 2.15, -5.2],
+      "size": [3.2, 1.8]
+    },
+    {
+      "id": "left-window-center",
+      "wall": "left",
+      "position": [-11.78, 2.15, 0],
+      "size": [3.2, 1.8]
+    },
+    {
+      "id": "left-window-south",
+      "wall": "left",
+      "position": [-11.78, 2.15, 5.2],
+      "size": [3.2, 1.8]
+    },
+    {
+      "id": "right-window-north",
+      "wall": "right",
+      "position": [11.78, 2.15, -5.2],
+      "size": [3.2, 1.8]
+    },
+    {
+      "id": "right-window-center",
+      "wall": "right",
+      "position": [11.78, 2.15, 0],
+      "size": [3.2, 1.8]
+    },
+    {
+      "id": "right-window-south",
+      "wall": "right",
+      "position": [11.78, 2.15, 5.2],
+      "size": [3.2, 1.8]
+    }
+  ],
+  "plants": [
+    { "id": "plant-back-left", "position": [-10.7, 0, -7.5], "scale": 1 },
+    { "id": "plant-back-right", "position": [10.7, 0, -7.5], "scale": 1.1 },
+    { "id": "plant-front-right", "position": [10.7, 0, 7.4], "scale": 0.9 }
+  ],
+  "pendants": [
+    { "id": "pendant-a", "position": [-7, 3.35, -4.8] },
+    { "id": "pendant-b", "position": [0, 3.35, -4.8] },
+    { "id": "pendant-c", "position": [7, 3.35, -4.8] },
+    { "id": "pendant-d", "position": [-7, 3.35, 1.2] },
+    { "id": "pendant-e", "position": [0, 3.35, 1.2] },
+    { "id": "pendant-f", "position": [7, 3.35, 1.2] }
+  ]
+}
