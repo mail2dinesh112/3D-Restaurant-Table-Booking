@@ -53,28 +53,28 @@ export function ReservationPreferences({
   return (
     <section
       aria-label="Reservation preferences"
-      className="pointer-events-auto w-full max-w-[760px] rounded-2xl border border-white/15 bg-[#17130f]/90 p-3 shadow-xl backdrop-blur-xl"
+      className="pointer-events-auto w-full max-w-[760px] rounded-2xl border border-[#EDE7DC]/15 bg-[#242824]/90 p-3 shadow-xl backdrop-blur-xl"
     >
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex min-w-[145px] flex-1 flex-col gap-1">
-          <span className="text-[9px] uppercase tracking-[0.16em] text-white/55">Date</span>
+          <span className="text-[9px] uppercase tracking-[0.16em] text-[#EDE7DC]/60">Date</span>
           <input
             type="date"
             min={today}
             value={preferences.reservationDate}
             disabled={holdActive}
             onChange={updateDate}
-            className="h-10 min-w-0 rounded-lg border border-white/15 bg-black/25 px-2 text-xs text-[#fff7eb] disabled:opacity-55"
+            className="h-10 min-w-0 rounded-lg border border-[#EDE7DC]/20 bg-[#242824] px-2 text-xs text-[#F5F0E7] disabled:opacity-55"
           />
         </label>
 
         <label className="flex min-w-[115px] flex-1 flex-col gap-1">
-          <span className="text-[9px] uppercase tracking-[0.16em] text-white/55">Time</span>
+          <span className="text-[9px] uppercase tracking-[0.16em] text-[#EDE7DC]/60">Time</span>
           <select
             value={preferences.startTime}
             disabled={holdActive || slots.length === 0}
             onChange={updateTime}
-            className="h-10 rounded-lg border border-white/15 bg-[#211b17] px-2 text-xs text-[#fff7eb] disabled:opacity-55"
+            className="h-10 rounded-lg border border-[#EDE7DC]/20 bg-[#242824] px-2 text-xs text-[#F5F0E7] disabled:opacity-55"
           >
             {slots.length === 0 ? <option value="">No times available</option> : null}
             {slots.map((slot) => (
@@ -86,12 +86,12 @@ export function ReservationPreferences({
         </label>
 
         <label className="flex min-w-[100px] flex-col gap-1">
-          <span className="text-[9px] uppercase tracking-[0.16em] text-white/55">Guests</span>
+          <span className="text-[9px] uppercase tracking-[0.16em] text-[#EDE7DC]/60">Guests</span>
           <select
             value={preferences.guestCount}
             disabled={holdActive}
             onChange={updateGuestCount}
-            className="h-10 rounded-lg border border-white/15 bg-[#211b17] px-2 text-xs text-[#fff7eb] disabled:opacity-55"
+            className="h-10 rounded-lg border border-[#EDE7DC]/20 bg-[#242824] px-2 text-xs text-[#F5F0E7] disabled:opacity-55"
           >
             {Array.from({ length: maxGuests }, (_, index) => index + 1).map((count) => (
               <option key={count} value={count}>
@@ -101,7 +101,7 @@ export function ReservationPreferences({
           </select>
         </label>
 
-        <div className="flex h-10 items-center gap-2 px-2 text-[10px] text-white/60">
+        <div className="flex h-10 items-center gap-2 px-2 text-[10px] text-[#EDE7DC]/70">
           <span
             aria-hidden="true"
             className={`size-2 rounded-full ${isRefreshing ? 'animate-pulse bg-amber-300' : 'bg-emerald-300'}`}

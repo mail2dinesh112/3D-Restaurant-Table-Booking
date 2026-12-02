@@ -19,9 +19,9 @@ export function TableStatusLegend() {
   return (
     <aside
       aria-label="Table availability legend"
-      className="pointer-events-none absolute bottom-24 left-5 z-20 hidden rounded-xl border border-white/15 bg-[#17130f]/80 p-3 shadow-lg backdrop-blur-md sm:block"
+      className="pointer-events-none absolute bottom-24 left-5 z-20 hidden rounded-xl border border-[#EDE7DC]/15 bg-[#242824]/85 p-3 shadow-lg backdrop-blur-md sm:block"
     >
-      <p className="mb-2 text-[10px] uppercase tracking-[0.16em] text-white/55">
+      <p className="mb-2 text-[10px] uppercase tracking-[0.16em] text-[#A68B59]">
         Live availability
       </p>
       <ul className="flex flex-col gap-1.5">
@@ -29,7 +29,7 @@ export function TableStatusLegend() {
           const style = TABLE_STATUS_STYLES[status]
 
           return (
-            <li key={status} className="flex items-center gap-2 text-[11px] text-white/80">
+            <li key={status} className="flex items-center gap-2 text-[11px] text-[#F5F0E7]/85">
               <span
                 aria-hidden="true"
                 className="size-2 rounded-full"

@@ -10,6 +10,7 @@ import { Canvas } from '@react-three/fiber'
 import * as THREE from 'three'
 
 import { restaurantLayout } from '@/config/restaurant-layout'
+import { BISTRO_PALETTE } from '@/config/restaurant-theme'
 import { RestaurantScene } from '@/components/restaurant3d/RestaurantScene'
 import type { CameraFocusTarget } from '@/components/restaurant3d/CameraFocusController'
 import type { RestaurantTableWithAvailability } from '@/types/table'
@@ -50,7 +51,10 @@ export function RestaurantCanvas({
       }}
       dpr={[1, 1.5]}
       fallback={
-        <div className="grid h-full place-items-center bg-[#211b17] p-8 text-center text-[#f3e7d5]">
+        <div
+          className="grid h-full place-items-center p-8 text-center"
+          style={{ backgroundColor: BISTRO_PALETTE.wall, color: BISTRO_PALETTE.charcoal }}
+        >
           This browser could not create a WebGL context. Try an up-to-date desktop browser with
           hardware acceleration enabled.
         </div>
@@ -58,7 +62,7 @@ export function RestaurantCanvas({
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
-        gl.toneMappingExposure = 1.15
+        gl.toneMappingExposure = 1.04
         gl.outputColorSpace = THREE.SRGBColorSpace
       }}
       style={{ position: 'absolute', inset: 0 }}

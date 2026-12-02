@@ -1,7 +1,7 @@
 /**
  * Author                : DINESHKUMAR A
  * Created Date          : 01st DEC, 2026
- * Last Date Modified    : 01st DEC, 2026
+ * Last Date Modified    : 02nd DEC, 2026
  * Last Modified By      : DINESHKUMAR A
  * Description           : Live availability, hold and guest booking experience.
  */
@@ -55,7 +55,6 @@ export default function RestaurantExperience() {
   const [sessionError, setSessionError] = useState<string | null>(null)
   const [sessionWarning, setSessionWarning] = useState<string | null>(null)
   const [preferences, setPreferences] = useState<ReservationPreferencesValue | null>(null)
-  const [showCustomerForm, setShowCustomerForm] = useState(false)
   const [focusError, setFocusError] = useState<string | null>(null)
   const tableLabelElements = useRef(new Map<string, HTMLDivElement>())
   const appliedHoldIdRef = useRef<string | null>(null)
@@ -185,7 +184,6 @@ export default function RestaurantExperience() {
     },
     onSuccess: (booking, customerDetails) => {
       const holdStorageCleared = bookingHold.clearAfterConfirmation()
-      setShowCustomerForm(false)
       navigate(`/confirmation/${booking.booking_reference}`, {
         state: {
           customerName: customerDetails.customerName,
@@ -245,7 +243,6 @@ export default function RestaurantExperience() {
       }
 
       if (tableId !== selectedTableId) {
-        setShowCustomerForm(false)
         setBookingSubmissionError(null)
       }
       selectTable(tableId)
@@ -257,7 +254,6 @@ export default function RestaurantExperience() {
     (nextPreferences: ReservationPreferencesValue) => {
       setPreferences(nextPreferences)
       clearSelection()
-      setShowCustomerForm(false)
       setBookingSubmissionError(null)
     },
     [clearSelection],
@@ -289,20 +285,19 @@ export default function RestaurantExperience() {
   )
 
   const handleReleaseHold = useCallback(() => {
-    setShowCustomerForm(false)
     bookingHold.releaseHold()
   }, [bookingHold])
 
   if (sessionError) {
     return (
-      <main className="fixed inset-0 grid place-items-center bg-[#211b17] p-6 text-[#f5ecdf]">
+      <main className="fixed inset-0 grid place-items-center bg-[#EDE7DC] p-6 text-[#242824]">
         <div
           role="alert"
-          className="max-w-md rounded-2xl border border-amber-300/20 bg-[#17130f] p-6"
+          className="max-w-md rounded-2xl border border-[#A68B59]/35 bg-[#242824] p-6 text-[#F5F0E7]"
         >
           <h1 className="font-display text-2xl">Reservation session unavailable</h1>
-          <p className="mt-3 text-sm leading-relaxed text-white/65">{sessionError}</p>
-          <Link className="mt-5 inline-flex text-sm text-[#e4b475] underline" to="/">
+          <p className="mt-3 text-sm leading-relaxed text-[#EDE7DC]/70">{sessionError}</p>
+          <Link className="mt-5 inline-flex text-sm text-[#A68B59] underline" to="/">
             Return to welcome
           </Link>
         </div>
@@ -312,23 +307,23 @@ export default function RestaurantExperience() {
 
   if (bootstrapQuery.isError) {
     return (
-      <main className="fixed inset-0 grid place-items-center bg-[#211b17] p-6 text-[#f5ecdf]">
+      <main className="fixed inset-0 grid place-items-center bg-[#EDE7DC] p-6 text-[#242824]">
         <div
           role="alert"
-          className="max-w-md rounded-2xl border border-rose-300/20 bg-[#17130f] p-6"
+          className="max-w-md rounded-2xl border border-rose-300/20 bg-[#242824] p-6 text-[#F5F0E7]"
         >
           <h1 className="font-display text-2xl">Live reservations unavailable</h1>
-          <p className="mt-3 text-sm leading-relaxed text-white/65">
+          <p className="mt-3 text-sm leading-relaxed text-[#EDE7DC]/70">
             {getReservationErrorMessage(bootstrapQuery.error, 'availability')}
           </p>
           <button
             type="button"
             onClick={() => void bootstrapQuery.refetch()}
-            className="mt-5 rounded-lg bg-[#d79645] px-4 py-2 text-sm font-semibold text-[#21170d]"
+            className="mt-5 rounded-lg bg-[#A68B59] px-4 py-2 text-sm font-semibold text-[#242824]"
           >
             Retry
           </button>
-          <Link className="ml-4 inline-flex text-sm text-[#e4b475] underline" to="/">
+          <Link className="ml-4 inline-flex text-sm text-[#A68B59] underline" to="/">
             Return to welcome
           </Link>
         </div>
@@ -338,23 +333,23 @@ export default function RestaurantExperience() {
 
   if (availabilityQuery.isError && !availabilityQuery.data) {
     return (
-      <main className="fixed inset-0 grid place-items-center bg-[#211b17] p-6 text-[#f5ecdf]">
+      <main className="fixed inset-0 grid place-items-center bg-[#EDE7DC] p-6 text-[#242824]">
         <div
           role="alert"
-          className="max-w-md rounded-2xl border border-rose-300/20 bg-[#17130f] p-6"
+          className="max-w-md rounded-2xl border border-rose-300/20 bg-[#242824] p-6 text-[#F5F0E7]"
         >
           <h1 className="font-display text-2xl">Live table availability unavailable</h1>
-          <p className="mt-3 text-sm leading-relaxed text-white/65">
+          <p className="mt-3 text-sm leading-relaxed text-[#EDE7DC]/70">
             {getReservationErrorMessage(availabilityQuery.error, 'availability')}
           </p>
           <button
             type="button"
             onClick={() => void availabilityQuery.refetch()}
-            className="mt-5 rounded-lg bg-[#d79645] px-4 py-2 text-sm font-semibold text-[#21170d]"
+            className="mt-5 rounded-lg bg-[#A68B59] px-4 py-2 text-sm font-semibold text-[#242824]"
           >
             Retry
           </button>
-          <Link className="ml-4 inline-flex text-sm text-[#e4b475] underline" to="/">
+          <Link className="ml-4 inline-flex text-sm text-[#A68B59] underline" to="/">
             Return to welcome
           </Link>
         </div>
@@ -365,8 +360,8 @@ export default function RestaurantExperience() {
   const bootstrapData = bootstrapQuery.data
   if (!bootstrapData) {
     return (
-      <main className="fixed inset-0 grid place-items-center bg-[#211b17] text-[#f5ecdf]">
-        <p role="status" className="text-sm text-white/70">
+      <main className="fixed inset-0 grid place-items-center bg-[#EDE7DC] text-[#242824]">
+        <p role="status" className="text-sm text-[#242824]/70">
           Checking restaurant reservations…
         </p>
       </main>
@@ -387,8 +382,8 @@ export default function RestaurantExperience() {
 
   if (availabilityRequest && availabilityQuery.isPending && !availabilityQuery.data) {
     return (
-      <main className="fixed inset-0 grid place-items-center bg-[#211b17] text-[#f5ecdf]">
-        <p role="status" className="text-sm text-white/70">
+      <main className="fixed inset-0 grid place-items-center bg-[#EDE7DC] text-[#242824]">
+        <p role="status" className="text-sm text-[#242824]/70">
           Loading live table availability…
         </p>
       </main>
@@ -396,7 +391,7 @@ export default function RestaurantExperience() {
   }
 
   return (
-    <main className="fixed inset-0 overflow-hidden bg-[#211b17] text-[#f5ecdf]">
+    <main className="fixed inset-0 overflow-hidden bg-[#EDE7DC] text-[#F5F0E7]">
       {availabilityQuery.data ? (
         <RestaurantCanvas
           tables={liveTables}
@@ -407,8 +402,8 @@ export default function RestaurantExperience() {
           onFocusError={handleFocusError}
         />
       ) : (
-        <div className="absolute inset-0 grid place-items-center bg-[#211b17]">
-          <p role="status" className="text-sm text-white/70">
+        <div className="absolute inset-0 grid place-items-center bg-[#EDE7DC]">
+          <p role="status" className="text-sm text-[#242824]/70">
             Choose a reservation time to load live tables.
           </p>
         </div>
@@ -433,36 +428,36 @@ export default function RestaurantExperience() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-black/50 via-transparent to-black/45"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#242824]/20 via-transparent to-[#242824]/15"
       />
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-6">
         <Link
           to="/"
-          className="pointer-events-auto inline-flex items-center gap-3 rounded-xl border border-white/15 bg-[#17130f]/75 px-3 py-2.5 shadow-lg backdrop-blur-md transition hover:border-[#d5a66f]/55 hover:bg-[#17130f]/90 sm:px-4 sm:py-3"
+          className="pointer-events-auto inline-flex items-center gap-3 rounded-xl border border-[#EDE7DC]/15 bg-[#242824]/85 px-3 py-2.5 shadow-lg backdrop-blur-md transition hover:border-[#A68B59]/70 hover:bg-[#242824]/95 sm:px-4 sm:py-3"
         >
-          <span aria-hidden="true" className="text-lg text-[#e4b475]">
+          <span aria-hidden="true" className="text-lg text-[#A68B59]">
             ←
           </span>
           <span className="flex flex-col">
             <span className="text-sm font-semibold">Leave the room</span>
-            <span className="text-[10px] uppercase tracking-[0.16em] text-white/55">
+            <span className="text-[10px] uppercase tracking-[0.16em] text-[#EDE7DC]/60">
               Back to welcome
             </span>
           </span>
         </Link>
 
-        <div className="hidden rounded-xl border border-white/15 bg-[#17130f]/70 px-4 py-3 text-right shadow-lg backdrop-blur-md sm:block">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#e4b475]">Now exploring</p>
+        <div className="hidden rounded-xl border border-[#EDE7DC]/15 bg-[#242824]/85 px-4 py-3 text-right shadow-lg backdrop-blur-md sm:block">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#A68B59]">Now exploring</p>
           <p className="mt-1 text-sm font-medium">{restaurant.name}</p>
-          <p className="mt-0.5 text-[11px] text-white/55">
+          <p className="mt-0.5 text-[11px] text-[#EDE7DC]/60">
             {visibleTables.length} tables · live booking status
           </p>
         </div>
 
         <Link
           to="/cancel"
-          className="pointer-events-auto rounded-xl border border-white/15 bg-[#17130f]/75 px-3 py-2.5 text-xs font-medium text-white/80 shadow-lg backdrop-blur-md transition hover:border-[#d5a66f]/55 hover:text-white sm:px-4 sm:py-3"
+          className="pointer-events-auto rounded-xl border border-[#EDE7DC]/15 bg-[#242824]/85 px-3 py-2.5 text-xs font-medium text-[#EDE7DC]/85 shadow-lg backdrop-blur-md transition hover:border-[#A68B59]/70 hover:text-[#F5F0E7] sm:px-4 sm:py-3"
         >
           Cancel booking
         </Link>
@@ -487,7 +482,7 @@ export default function RestaurantExperience() {
       {sessionWarning ? (
         <p
           role="status"
-          className="pointer-events-none absolute left-1/2 top-[172px] z-20 -translate-x-1/2 rounded-lg border border-amber-300/20 bg-[#17130f]/90 px-4 py-2 text-center text-[11px] text-amber-100"
+          className="pointer-events-none absolute left-1/2 top-[172px] z-20 -translate-x-1/2 rounded-lg border border-amber-300/20 bg-[#242824]/90 px-4 py-2 text-center text-[11px] text-amber-100"
         >
           {sessionWarning}
         </p>
@@ -500,7 +495,6 @@ export default function RestaurantExperience() {
         availability={selectedTable?.status ?? null}
         focusError={focusError}
         onClose={() => {
-          setShowCustomerForm(false)
           clearSelection()
         }}
       >
@@ -516,7 +510,7 @@ export default function RestaurantExperience() {
             ) : null}
 
             {bookingHold.storedHold && bookingHold.isCheckingHold ? (
-              <p role="status" className="text-xs text-white/65">
+              <p role="status" className="text-xs text-[#EDE7DC]/70">
                 Verifying your saved five-minute hold…
               </p>
             ) : null}
@@ -525,7 +519,7 @@ export default function RestaurantExperience() {
               <>
                 <div className="rounded-xl border border-sky-300/20 bg-sky-400/10 p-3">
                   <p className="text-xs font-medium text-sky-100">Your table is held</p>
-                  <p className="mt-1 text-[11px] text-white/70">
+                  <p className="mt-1 text-[11px] text-[#EDE7DC]/75">
                     Complete your details before the timer ends.
                   </p>
                   <p
@@ -536,53 +530,30 @@ export default function RestaurantExperience() {
                   </p>
                 </div>
 
-                {showCustomerForm ? (
-                  <>
-                    <CustomerDetailsForm
-                      isSubmitting={bookingMutation.isPending}
-                      canSubmit={
-                        bookingHold.activeHold !== null &&
-                        bookingHold.remainingSeconds !== null &&
-                        bookingHold.remainingSeconds > 0 &&
-                        !bookingHold.holdQuery.isFetching
-                      }
-                      errorMessage={bookingSubmissionError}
-                      onSubmit={handleConfirmBooking}
-                    />
-                    <button
-                      type="button"
-                      disabled={bookingHold.isReleasingHold || bookingMutation.isPending}
-                      onClick={handleReleaseHold}
-                      className="rounded-lg border border-white/15 px-3 py-2 text-xs text-white/70 transition hover:bg-white/5 disabled:opacity-50"
-                    >
-                      Release table hold
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      disabled={bookingHold.remainingSeconds === 0}
-                      onClick={() => setShowCustomerForm(true)}
-                      className="rounded-xl bg-[#d79645] px-4 py-3 text-sm font-semibold text-[#21170d] transition hover:bg-[#e6aa5d] disabled:opacity-50"
-                    >
-                      Continue to guest details
-                    </button>
-                    <button
-                      type="button"
-                      disabled={bookingHold.isReleasingHold}
-                      onClick={handleReleaseHold}
-                      className="rounded-lg border border-white/15 px-3 py-2 text-xs text-white/70 transition hover:bg-white/5 disabled:opacity-50"
-                    >
-                      Release table hold
-                    </button>
-                  </>
-                )}
+                <CustomerDetailsForm
+                  isSubmitting={bookingMutation.isPending}
+                  canSubmit={
+                    bookingHold.activeHold !== null &&
+                    bookingHold.remainingSeconds !== null &&
+                    bookingHold.remainingSeconds > 0 &&
+                    !bookingHold.holdQuery.isFetching
+                  }
+                  errorMessage={bookingSubmissionError}
+                  onSubmit={handleConfirmBooking}
+                />
+                <button
+                  type="button"
+                  disabled={bookingHold.isReleasingHold || bookingMutation.isPending}
+                  onClick={handleReleaseHold}
+                  className="rounded-lg border border-[#EDE7DC]/20 px-3 py-2 text-xs text-[#EDE7DC]/75 transition hover:bg-white/5 disabled:opacity-50"
+                >
+                  Release table hold
+                </button>
               </>
             ) : bookingHold.storedHold ? (
               bookingHold.activeHold ? (
                 <div className="flex flex-col gap-3">
-                  <p className="text-xs leading-relaxed text-white/70">
+                  <p className="text-xs leading-relaxed text-[#EDE7DC]/75">
                     Your existing hold is for table {bookingHold.activeHold.persisted.tableNumber}.
                     Release it before reserving this table.
                   </p>
@@ -600,7 +571,7 @@ export default function RestaurantExperience() {
                   type="button"
                   disabled={bookingHold.holdQuery.isFetching}
                   onClick={() => void bookingHold.holdQuery.refetch()}
-                  className="rounded-xl border border-white/15 px-4 py-3 text-sm text-white/80 transition hover:bg-white/5 disabled:opacity-50"
+                  className="rounded-xl border border-[#EDE7DC]/20 px-4 py-3 text-sm text-[#EDE7DC]/85 transition hover:bg-white/5 disabled:opacity-50"
                 >
                   Retry hold verification
                 </button>
@@ -615,7 +586,7 @@ export default function RestaurantExperience() {
                   !preferences?.startTime
                 }
                 onClick={handleCreateHold}
-                className="rounded-xl bg-[#d79645] px-4 py-3 text-sm font-semibold text-[#21170d] transition hover:bg-[#e6aa5d] disabled:cursor-wait disabled:opacity-55"
+                className="rounded-xl bg-[#A68B59] px-4 py-3 text-sm font-semibold text-[#242824] transition hover:bg-[#B8A273] disabled:cursor-wait disabled:opacity-55"
               >
                 {bookingHold.isCreatingHold
                   ? 'Holding this table…'
@@ -626,7 +597,7 @@ export default function RestaurantExperience() {
             ) : null}
 
             {selectedTable.status === 'SELECTED' && !bookingHold.storedHold ? (
-              <p className="text-[11px] leading-relaxed text-white/55">
+              <p className="text-[11px] leading-relaxed text-[#EDE7DC]/60">
                 A hold for this browser session exists, but its secure credentials are unavailable.
                 Creating a new hold will replace it.
               </p>
@@ -639,17 +610,17 @@ export default function RestaurantExperience() {
         aria-label="Movement controls"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center p-4 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-white/15 bg-[#17130f]/80 px-4 py-3 shadow-xl backdrop-blur-md sm:px-5 sm:py-4">
-          <span className="flex items-center gap-2 text-xs text-white/75">
-            <kbd className="rounded border border-white/20 bg-white/10 px-2 py-1 font-mono text-[10px] text-white">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-[#EDE7DC]/15 bg-[#242824]/88 px-4 py-3 shadow-xl backdrop-blur-md sm:px-5 sm:py-4">
+          <span className="flex items-center gap-2 text-xs text-[#EDE7DC]/85">
+            <kbd className="rounded border border-[#EDE7DC]/20 bg-white/10 px-2 py-1 font-mono text-[10px] text-[#F5F0E7]">
               W A S D
             </kbd>
             <span>or arrows to walk</span>
           </span>
-          <span className="text-xs text-white/75">
-            Drag to look around · Click a table to inspect
+          <span className="text-xs text-[#EDE7DC]/85">
+            Scroll to walk · Drag to look around · Click a table to inspect
           </span>
-          <span className="hidden text-[10px] uppercase tracking-[0.12em] text-white/45 lg:inline">
+          <span className="hidden text-[10px] uppercase tracking-[0.12em] text-[#EDE7DC]/55 lg:inline">
             {availabilityQuery.isFetching
               ? 'Updating availability…'
               : 'Desktop restaurant experience'}
@@ -660,7 +631,7 @@ export default function RestaurantExperience() {
       {availabilityQuery.isError && availabilityQuery.data ? (
         <p
           role="status"
-          className="pointer-events-none absolute bottom-28 left-1/2 z-20 -translate-x-1/2 rounded-lg border border-amber-300/20 bg-[#17130f]/90 px-4 py-2 text-xs text-amber-100"
+          className="pointer-events-none absolute bottom-28 left-1/2 z-20 -translate-x-1/2 rounded-lg border border-amber-300/20 bg-[#242824]/90 px-4 py-2 text-xs text-amber-100"
         >
           Live availability could not be refreshed. The displayed table status may be out of date.
         </p>

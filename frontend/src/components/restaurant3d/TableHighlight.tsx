@@ -36,16 +36,16 @@ export function TableHighlight({
   return (
     <mesh castShadow={false} position={[0, 0.69, 0]}>
       {roundRadius ? (
-        <cylinderGeometry args={[roundRadius + 0.075, roundRadius + 0.075, 0.035, 40]} />
+        <cylinderGeometry args={[roundRadius + 0.065, roundRadius + 0.065, 0.025, 48]} />
       ) : (
-        <boxGeometry args={[width + 0.09, 0.035, depth + 0.09]} />
+        <boxGeometry args={[width + 0.08, 0.025, depth + 0.08]} />
       )}
       <meshStandardMaterial
         color={style.color}
         emissive={style.color}
-        emissiveIntensity={selected ? 0.95 : hovered ? 0.55 : 0.28}
-        metalness={0.12}
-        roughness={0.34}
+        emissiveIntensity={selected ? 0.62 : hovered ? 0.28 : 0.1}
+        metalness={0.04}
+        roughness={0.5}
       />
     </mesh>
   )

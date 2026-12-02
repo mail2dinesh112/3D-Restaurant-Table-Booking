@@ -1,9 +1,9 @@
 /**
  * Author                : DINESHKUMAR A
  * Created Date          : 01st DEC, 2026
- * Last Date Modified    : 01st DEC, 2026
+ * Last Date Modified    : 02nd DEC, 2026
  * Last Modified By      : DINESHKUMAR A
- * Description           : Smooth keyboard movement and drag-look camera controls.
+ * Description           : Smooth keyboard/scroll movement and drag-look camera controls.
  */
 
 import { useEffect, useRef } from 'react'
@@ -17,12 +17,17 @@ import {
   restaurantMovementBounds,
 } from '@/components/restaurant3d/restaurant-collisions'
 import type { MovementCollider } from '@/components/restaurant3d/restaurant-collisions'
+import {
+  createScrollMovementState,
+  FIRST_PERSON_MOVEMENT_CONFIG,
+  queueWheelMovement,
+  stepScrollMovement,
+} from '@/components/restaurant3d/first-person-scroll'
 
 // =========================================================
 // FIRST-PERSON CONTROLS
 // =========================================================
 
-const MOVEMENT_SPEED = 3.1
 const LOOK_SENSITIVITY = 0.003
 const MAX_PITCH = 0.48
 const MOVEMENT_KEYS = new Set([
@@ -50,6 +55,7 @@ export function FirstPersonControls({ navigationLockRef, colliders }: FirstPerso
   const pressedKeys = useRef(new Set<string>())
   const velocity = useRef(new THREE.Vector2())
   const movement = useRef(new THREE.Vector2())
+  const scrollMovement = useRef(createScrollMovementState())
 
   useEffect(() => {
     camera.position.set(...restaurantLayout.scene.camera.startPosition)
@@ -132,16 +138,33 @@ export function FirstPersonControls({ navigationLockRef, colliders }: FirstPerso
       pressedKeys.current.delete(event.code)
     }
 
+    function onWheel(event: WheelEvent) {
+      if (event.cancelable) {
+        event.preventDefault()
+      }
+
+      if (event.ctrlKey || navigationLockRef.current) {
+        return
+      }
+
+      queueWheelMovement(scrollMovement.current, event.deltaY, event.deltaMode, canvas.clientHeight)
+    }
+
     function clearInput() {
       pressedKeys.current.clear()
+      scrollMovement.current.remainingDistance = 0
+      scrollMovement.current.velocity = 0
       activePointerId = null
       canvas.style.cursor = 'grab'
     }
+
+    const wheelOptions: AddEventListenerOptions = { passive: false }
 
     canvas.addEventListener('pointerdown', onPointerDown)
     canvas.addEventListener('pointermove', onPointerMove)
     canvas.addEventListener('pointerup', onPointerEnd)
     canvas.addEventListener('pointercancel', onPointerEnd)
+    canvas.addEventListener('wheel', onWheel, wheelOptions)
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('keyup', onKeyUp)
     window.addEventListener('blur', clearInput)
@@ -151,6 +174,7 @@ export function FirstPersonControls({ navigationLockRef, colliders }: FirstPerso
       canvas.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('pointerup', onPointerEnd)
       canvas.removeEventListener('pointercancel', onPointerEnd)
+      canvas.removeEventListener('wheel', onWheel, wheelOptions)
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', clearInput)
@@ -165,6 +189,8 @@ export function FirstPersonControls({ navigationLockRef, colliders }: FirstPerso
     if (navigationLockRef.current) {
       pressedKeys.current.clear()
       velocity.current.set(0, 0)
+      scrollMovement.current.remainingDistance = 0
+      scrollMovement.current.velocity = 0
       return
     }
 
@@ -177,7 +203,7 @@ export function FirstPersonControls({ navigationLockRef, colliders }: FirstPerso
     )
 
     if (direction.lengthSq() > 0) {
-      direction.normalize().multiplyScalar(MOVEMENT_SPEED)
+      direction.normalize().multiplyScalar(FIRST_PERSON_MOVEMENT_CONFIG.keyboardSpeed)
       const yaw = camera.rotation.y
       const targetX = direction.x * Math.cos(yaw) + direction.y * Math.sin(yaw)
       const targetZ = -direction.x * Math.sin(yaw) + direction.y * Math.cos(yaw)
@@ -191,11 +217,21 @@ export function FirstPersonControls({ navigationLockRef, colliders }: FirstPerso
     }
 
     const step = Math.min(delta, 0.05)
+    const scrollDistance = stepScrollMovement(scrollMovement.current, step)
+    const yaw = camera.rotation.y
+    const forwardX = -Math.sin(yaw)
+    const forwardZ = -Math.cos(yaw)
+    const movementX = velocity.current.x * step + forwardX * scrollDistance
+    const movementZ = velocity.current.y * step + forwardZ * scrollDistance
+    const movementLength = Math.hypot(movementX, movementZ)
+    const maximumDistance = FIRST_PERSON_MOVEMENT_CONFIG.maximumMovementSpeed * step
+    const movementScale =
+      movementLength > maximumDistance && movementLength > 0 ? maximumDistance / movementLength : 1
     const nextPosition = moveWithCollisions(
       { x: camera.position.x, z: camera.position.z },
       {
-        x: velocity.current.x * step,
-        z: velocity.current.y * step,
+        x: movementX * movementScale,
+        z: movementZ * movementScale,
       },
       colliders,
       restaurantMovementBounds,

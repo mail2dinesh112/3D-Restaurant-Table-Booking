@@ -9,6 +9,7 @@
 import * as THREE from 'three'
 
 import { restaurantLayout } from '@/config/restaurant-layout'
+import { BISTRO_PALETTE } from '@/config/restaurant-theme'
 
 // =========================================================
 // LIGHTING
@@ -17,13 +18,13 @@ import { restaurantLayout } from '@/config/restaurant-layout'
 export function RestaurantLighting() {
   return (
     <>
-      <hemisphereLight args={['#fff1d7', '#382a25', 0.8]} />
-      <ambientLight color="#f4dfc2" intensity={0.35} />
+      <hemisphereLight args={['#FFF8EC', '#777B60', 0.72]} />
+      <ambientLight color={BISTRO_PALETTE.ivory} intensity={0.52} />
 
       <directionalLight
         castShadow
-        color="#ffe7bd"
-        intensity={1.6}
+        color="#FFF0D7"
+        intensity={1.15}
         position={[-5, 9, 6]}
         shadow-bias={-0.00015}
         shadow-camera-bottom={-12}
@@ -31,40 +32,42 @@ export function RestaurantLighting() {
         shadow-camera-left={-14}
         shadow-camera-right={14}
         shadow-camera-top={12}
-        shadow-mapSize={[1536, 1536]}
+        shadow-mapSize={[1024, 1024]}
       />
 
       {restaurantLayout.pendants.map((pendant) => (
         <group key={pendant.id} position={pendant.position}>
           <mesh castShadow position={[0, 0.18, 0]}>
             <cylinderGeometry args={[0.035, 0.035, 0.42, 12]} />
-            <meshStandardMaterial color="#34251d" metalness={0.5} roughness={0.4} />
+            <meshStandardMaterial
+              color={BISTRO_PALETTE.charcoal}
+              metalness={0.28}
+              roughness={0.56}
+            />
           </mesh>
           <mesh castShadow position={[0, -0.08, 0]}>
-            <cylinderGeometry args={[0.48, 0.2, 0.36, 24, 1, true]} />
+            <cylinderGeometry args={[0.2, 0.48, 0.36, 24, 1, true]} />
             <meshStandardMaterial
-              color="#a7682e"
-              emissive="#d88535"
-              emissiveIntensity={0.22}
-              metalness={0.45}
-              roughness={0.32}
+              color={BISTRO_PALETTE.brass}
+              metalness={0.36}
+              roughness={0.58}
               side={THREE.DoubleSide}
             />
           </mesh>
           <mesh position={[0, -0.25, 0]}>
             <sphereGeometry args={[0.11, 16, 12]} />
             <meshStandardMaterial
-              color="#fff0ca"
-              emissive="#ffc76d"
-              emissiveIntensity={2.2}
+              color="#FFF5E3"
+              emissive="#FFE6B9"
+              emissiveIntensity={0.75}
               roughness={0.25}
             />
           </mesh>
           <pointLight
-            color="#ffca7c"
+            color="#FFE7C7"
             decay={2}
-            distance={8}
-            intensity={12}
+            distance={7}
+            intensity={2.6}
             position={[0, -0.2, 0]}
           />
         </group>

@@ -151,17 +151,24 @@ The existing backend uses the first shape; new endpoints add a `code` field
 ### Restaurant preview (Phase 2)
 
 - Open `/explore` from the welcome page to enter the full-screen restaurant.
-- Drag with the primary mouse button to look around; use W/A/S/D or arrow keys to walk.
+- Drag with the primary mouse button to look around; use W/A/S/D, arrow keys or the mouse wheel
+  to walk forward and backward.
 - The scene layout is in `src/config/restaurantLayout.json` and is validated by
   `src/schemas/restaurant-layout.schema.ts`.
-- The local layout provides preview geometry only; it is not live table availability.
-  The static room architecture remains local while table geometry and availability are loaded
-  from the restaurant API.
+- The local layout provides room/table geometry only; table availability, active state and
+  reservation details remain live data from the restaurant API.
+- The 18 tables are arranged in four banks with 3.2-unit row spacing, an open central aisle,
+  and clear entrance/reception approaches. Table IDs, capacities and live availability are
+  unchanged.
 - Tables, chairs, reception furniture, plants, wall details and lights use project-authored
   procedural geometry. No external GLB assets are bundled, so there are no third-party asset
   licenses to track in this phase.
-- First-person movement uses lightweight XZ-plane box/circle collision checks against room
-  fixtures, table footprints, chairs and plants. Repeated chair parts are instanced.
+- First-person movement uses player-radius XZ collision checks: rotated boxes match rectangular
+  tables and chair footprints, while circles match round tables and plants. Short movement
+  substeps and contact-normal sliding reduce tunnelling and corner sticking. Mouse-wheel travel
+  is smoothed, capped to a 1.5-unit input burst, and sent through the same collision resolver.
+  Wheel input is handled only over the 3D canvas, so the booking panel retains normal scrolling.
+  Repeated chair parts are instanced.
 - The WebGL-heavy experience is loaded on demand so the welcome page does not load the 3D scene.
 
 ### Table exploration (Phase 3 and Phase 5)
@@ -183,10 +190,14 @@ The existing backend uses the first shape; new endpoints add a `code` field
 - Choose a date, valid restaurant-local time and guest count before selecting a table.
 - An explicit action creates a five-minute hold. The server token and opaque client-session UUID
   are stored only in `sessionStorage`; customer details are never persisted there.
+- Once the server verifies the hold, the guest-details form appears directly in the table panel;
+  the panel scrolls when its contents exceed a short viewport.
 - On refresh, the frontend verifies the hold with `GET /holds/{hold_id}` and rebuilds the timer
   from the server's `expires_in_seconds` value. The booking POST is preceded by a fresh hold
   check and the UI shows confirmation only after the backend confirms and the reference lookup
   succeeds.
+- Booking confirmation uses a minimum 15-second request timeout to reduce premature client
+  aborts during the server-side booking transaction.
 - Cancellation uses the existing `POST /bookings/cancel` route. Guests review an explicit final
   confirmation before the request; no booking details are shown before the backend validates
   the supplied reference and phone.
@@ -207,10 +218,11 @@ Vitest + React Testing Library + jsdom. Three areas are covered:
 | `src/App.test.tsx`                                          | Application renders, shell and welcome route    |
 | `src/pages/WelcomePage.test.tsx`                            | Welcome content, roadmap, 3D route link         |
 | `src/components/common/ConnectionStatusCard.test.tsx`       | Loading, connected and unavailable states       |
-| `src/config/restaurant-layout.test.ts`                      | Table count and layout identifier validation    |
-| `src/components/restaurant3d/restaurant-collisions.test.ts` | Collision blocking, sliding and room bounds     |
-| `src/components/restaurant3d/camera-focus.test.ts`          | Clear focus and restore routes for every table  |
+| `src/config/restaurant-layout.test.ts`                      | Table count, capacity and footprint spacing     |
+| `src/components/restaurant3d/restaurant-collisions.test.ts` | Accurate collision, sliding and room bounds     |
+| `src/components/restaurant3d/camera-focus.test.ts`          | Walkable checkpoints and routes to all tables   |
 | `src/services/table-availability.service.test.ts`           | Live availability route and response validation |
+| `src/services/reservation-api.test.ts`                      | Booking confirmation request timeout            |
 | `src/hooks/useTableSelection.test.ts`                       | Selection update and close behavior             |
 | `src/utils/reservation-time.test.ts`                        | Restaurant-local slot generation                |
 | `src/schemas/booking.schema.test.ts`                        | Guest phone and booking reference validation    |

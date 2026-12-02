@@ -10,6 +10,7 @@ import { useMemo, useRef } from 'react'
 
 import { CameraFocusController } from '@/components/restaurant3d/CameraFocusController'
 import type { CameraFocusTarget } from '@/components/restaurant3d/CameraFocusController'
+import { BISTRO_PALETTE } from '@/config/restaurant-theme'
 import { RestaurantEnvironment } from '@/components/restaurant3d/RestaurantEnvironment'
 import { RestaurantFurniture } from '@/components/restaurant3d/RestaurantFurniture'
 import { RestaurantLighting } from '@/components/restaurant3d/RestaurantLighting'
@@ -48,8 +49,8 @@ export function RestaurantScene({
 
   return (
     <>
-      <color attach="background" args={['#30271f']} />
-      <fog attach="fog" args={['#30271f', 21, 43]} />
+      <color attach="background" args={[BISTRO_PALETTE.limestone]} />
+      <fog attach="fog" args={[BISTRO_PALETTE.limestone, 28, 52]} />
       <RestaurantLighting />
       <RestaurantEnvironment />
       <RestaurantFurniture

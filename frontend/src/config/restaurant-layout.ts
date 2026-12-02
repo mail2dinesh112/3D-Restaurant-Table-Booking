@@ -54,23 +54,23 @@ export function getChairPlacements(table: RestaurantTable): ChairPlacement[] {
   const offsets: Array<[number, number, number]> =
     table.capacity === 2
       ? [
-          [-0.97, 0, -Math.PI / 2],
-          [0.97, 0, Math.PI / 2],
+          [-1, 0, -Math.PI / 2],
+          [1, 0, Math.PI / 2],
         ]
       : table.capacity === 4
         ? [
-            [-0.98, 0, -Math.PI / 2],
-            [0.98, 0, Math.PI / 2],
-            [0, -0.98, Math.PI],
-            [0, 0.98, 0],
+            [-1.02, -0.34, -Math.PI / 2],
+            [-1.02, 0.34, -Math.PI / 2],
+            [1.02, -0.34, Math.PI / 2],
+            [1.02, 0.34, Math.PI / 2],
           ]
         : [
-            [-1.26, 0, -Math.PI / 2],
-            [1.26, 0, Math.PI / 2],
-            [-0.5, -0.8, Math.PI],
-            [0.5, -0.8, Math.PI],
-            [-0.5, 0.8, 0],
-            [0.5, 0.8, 0],
+            [-0.82, -0.82, Math.PI],
+            [0, -0.82, Math.PI],
+            [0.82, -0.82, Math.PI],
+            [-0.82, 0.82, 0],
+            [0, 0.82, 0],
+            [0.82, 0.82, 0],
           ]
 
   return offsets.map(([localX, localZ, localRotation]) => {

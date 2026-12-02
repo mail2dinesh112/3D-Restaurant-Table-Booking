@@ -1,7 +1,7 @@
 /**
  * Author                : DINESHKUMAR A
  * Created Date          : 01st DEC, 2026
- * Last Date Modified    : 01st DEC, 2026
+ * Last Date Modified    : 02nd DEC, 2026
  * Last Modified By      : DINESHKUMAR A
  * Description           : Collision safety tests for table focus camera routes.
  */
@@ -51,6 +51,29 @@ function expectRouteClear(points: Array<{ x: number; z: number }>) {
 }
 
 describe('camera focus routes', () => {
+  it('keeps the entrance aisle, seating gaps and reception approach reachable', () => {
+    const entrance = { x: 0, z: restaurantLayout.scene.camera.startPosition[2] }
+    const checkpoints = [
+      { x: 0, z: -7.5 },
+      { x: -4.4, z: -4.8 },
+      { x: -5.4, z: -4.8 },
+      { x: -6.6, z: -6.4 },
+      { x: -2, z: 0 },
+      { x: -10.7, z: 0 },
+      { x: -10.7, z: -6 },
+      { x: 10.7, z: 0 },
+      { x: 10.7, z: 6 },
+      { x: -7, z: 7.5 },
+    ]
+
+    checkpoints.forEach((checkpoint) => {
+      const route = findSafeRouteToPosition(entrance, checkpoint)
+
+      expect(route, `expected a route to ${checkpoint.x}, ${checkpoint.z}`).not.toBeNull()
+      expectRouteClear(route?.points ?? [])
+    })
+  })
+
   it('finds collision-free viewing routes to every configured table', () => {
     const start = { x: 0, z: restaurantLayout.scene.camera.startPosition[2] }
 
@@ -63,6 +86,30 @@ describe('camera focus routes', () => {
       expect(route, `expected a route to ${table.tableNumber}`).not.toBeNull()
       expect(route?.length).toBeGreaterThan(0)
       expectRouteClear(route?.points ?? [])
+    })
+  })
+
+  it('keeps the selected table at a comfortable viewing distance', () => {
+    const start = { x: 0, z: restaurantLayout.scene.camera.startPosition[2] }
+
+    restaurantLayout.tables.forEach((table) => {
+      const route = findSafeFocusRoute(start, {
+        x: table.position[0],
+        z: table.position[2],
+      })
+      const destination = route?.points.at(-1)
+
+      if (!destination) {
+        throw new Error(`Expected a focus destination for ${table.tableNumber}.`)
+      }
+
+      const distance = Math.hypot(
+        destination.x - table.position[0],
+        destination.z - table.position[2],
+      )
+
+      expect(distance).toBeGreaterThanOrEqual(2.79)
+      expect(distance).toBeLessThanOrEqual(3.61)
     })
   })
 

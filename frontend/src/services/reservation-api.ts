@@ -8,7 +8,7 @@
 
 import { z } from 'zod'
 
-import { buildApiPath } from '@/config/env'
+import { apiConfig, buildApiPath } from '@/config/env'
 import { apiClient } from '@/services/api-client'
 import {
   activeHoldSchema,
@@ -63,6 +63,8 @@ export interface CancelBookingRequest {
   customer_phone: string
 }
 
+const BOOKING_CONFIRMATION_TIMEOUT_MS = 15_000
+
 export async function getAvailability(request: AvailabilityRequest): Promise<AvailabilityResponse> {
   const response = await apiClient.get<ApiEnvelope<unknown>>(buildApiPath('/availability'), {
     params: request,
@@ -104,6 +106,7 @@ export async function confirmBooking(
 ): Promise<BookingConfirmation> {
   const response = await apiClient.post<ApiEnvelope<unknown>>(buildApiPath('/bookings'), request, {
     headers: { 'X-Hold-Session': sessionToken },
+    timeout: Math.max(apiConfig.timeoutMs, BOOKING_CONFIRMATION_TIMEOUT_MS),
   })
 
   return parseEnvelope(response.data, bookingConfirmationSchema)

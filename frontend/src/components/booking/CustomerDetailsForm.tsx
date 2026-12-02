@@ -1,7 +1,7 @@
 /**
  * Author                : DINESHKUMAR A
  * Created Date          : 01st DEC, 2026
- * Last Date Modified    : 01st DEC, 2026
+ * Last Date Modified    : 02nd DEC, 2026
  * Last Modified By      : DINESHKUMAR A
  * Description           : Guest details form for confirming an active table hold.
  */
@@ -46,7 +46,7 @@ export function CustomerDetailsForm({
           autoComplete="name"
           maxLength={120}
           {...register('customerName')}
-          className="rounded-lg border border-white/15 bg-black/25 px-3 py-2.5 text-sm text-[#fff7eb] placeholder:text-white/35"
+          className="rounded-lg border border-[#EDE7DC]/20 bg-[#242824] px-3 py-2.5 text-sm text-[#F5F0E7] placeholder:text-[#EDE7DC]/40"
           placeholder="Name for the reservation"
         />
         {errors.customerName ? (
@@ -60,7 +60,7 @@ export function CustomerDetailsForm({
           autoComplete="tel"
           inputMode="tel"
           {...register('customerPhone')}
-          className="rounded-lg border border-white/15 bg-black/25 px-3 py-2.5 text-sm text-[#fff7eb] placeholder:text-white/35"
+          className="rounded-lg border border-[#EDE7DC]/20 bg-[#242824] px-3 py-2.5 text-sm text-[#F5F0E7] placeholder:text-[#EDE7DC]/40"
           placeholder="+91 98765 43210"
         />
         <span className="text-[10px] text-white/45">
@@ -83,9 +83,9 @@ export function CustomerDetailsForm({
       <button
         type="submit"
         disabled={isSubmitting || !canSubmit}
-        className="mt-1 rounded-xl bg-[#d79645] px-4 py-3 text-sm font-semibold text-[#21170d] transition hover:bg-[#e6aa5d] disabled:cursor-wait disabled:opacity-60"
+        className="mt-1 rounded-xl bg-[#A68B59] px-4 py-3 text-sm font-semibold text-[#242824] transition hover:bg-[#B8A273] disabled:cursor-wait disabled:opacity-60"
       >
-        {isSubmitting ? 'Confirming reservation…' : 'Confirm reservation'}
+        {isSubmitting ? 'Confirming booking…' : 'Confirm booking'}
       </button>
     </form>
   )

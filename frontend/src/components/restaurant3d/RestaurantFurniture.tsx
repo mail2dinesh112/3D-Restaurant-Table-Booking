@@ -13,8 +13,94 @@ import * as THREE from 'three'
 
 import { getChairPlacements, getTableDimensions } from '@/config/restaurant-layout'
 import type { ChairPlacement } from '@/config/restaurant-layout'
+import { BISTRO_PALETTE } from '@/config/restaurant-theme'
 import { TableHighlight } from '@/components/restaurant3d/TableHighlight'
 import type { RestaurantTableWithAvailability, TableAvailabilityStatus } from '@/types/table'
+
+// =========================================================
+// SHARED FURNITURE FINISHES
+// =========================================================
+
+function createRoundedPrismGeometry(
+  width: number,
+  depth: number,
+  thickness: number,
+  radius: number,
+  bevel: number,
+) {
+  const halfWidth = width / 2
+  const halfDepth = depth / 2
+  const shape = new THREE.Shape()
+  shape.moveTo(-halfWidth + radius, -halfDepth)
+  shape.lineTo(halfWidth - radius, -halfDepth)
+  shape.quadraticCurveTo(halfWidth, -halfDepth, halfWidth, -halfDepth + radius)
+  shape.lineTo(halfWidth, halfDepth - radius)
+  shape.quadraticCurveTo(halfWidth, halfDepth, halfWidth - radius, halfDepth)
+  shape.lineTo(-halfWidth + radius, halfDepth)
+  shape.quadraticCurveTo(-halfWidth, halfDepth, -halfWidth, halfDepth - radius)
+  shape.lineTo(-halfWidth, -halfDepth + radius)
+  shape.quadraticCurveTo(-halfWidth, -halfDepth, -halfWidth + radius, -halfDepth)
+
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    bevelEnabled: true,
+    bevelSegments: 3,
+    bevelSize: bevel,
+    bevelThickness: bevel,
+    depth: thickness,
+    steps: 1,
+  })
+
+  geometry.rotateX(Math.PI / 2)
+  geometry.translate(0, thickness / 2, 0)
+  return geometry
+}
+
+function createCurvedChairBackrest() {
+  const shape = new THREE.Shape()
+  shape.moveTo(-0.27, -0.18)
+  shape.quadraticCurveTo(0, -0.35, 0.27, -0.18)
+  shape.lineTo(0.235, -0.25)
+  shape.quadraticCurveTo(0, -0.405, -0.235, -0.25)
+  shape.closePath()
+
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    bevelEnabled: true,
+    bevelSegments: 2,
+    bevelSize: 0.014,
+    bevelThickness: 0.012,
+    depth: 0.53,
+    steps: 1,
+  })
+
+  geometry.rotateX(-Math.PI / 2)
+  geometry.translate(0, 0.55, 0)
+  return geometry
+}
+
+const CHAIR_SEAT_GEOMETRY = createRoundedPrismGeometry(0.54, 0.5, 0.1, 0.09, 0.012)
+const CHAIR_BACKREST_GEOMETRY = createCurvedChairBackrest()
+const TABLETOP_GEOMETRIES = {
+  round: new THREE.CylinderGeometry(0.58, 0.58, 0.12, 48),
+  square: createRoundedPrismGeometry(1.34, 1.34, 0.1, 0.1, 0.016),
+  rectangle: createRoundedPrismGeometry(1.72, 1.02, 0.1, 0.1, 0.016),
+}
+const CHAIR_LEG_GEOMETRY = new THREE.CylinderGeometry(0.026, 0.04, 0.48, 10)
+const TABLE_LEG_GEOMETRY = new THREE.CylinderGeometry(0.043, 0.065, 0.7, 12)
+const TABLE_PEDESTAL_GEOMETRY = new THREE.CylinderGeometry(0.13, 0.2, 0.64, 24)
+const TABLE_BASE_GEOMETRY = new THREE.CylinderGeometry(0.3, 0.3, 0.09, 32)
+const TABLE_WOOD_MATERIAL = new THREE.MeshStandardMaterial({
+  color: BISTRO_PALETTE.walnut,
+  metalness: 0.025,
+  roughness: 0.48,
+})
+const CHAIR_WOOD_MATERIAL = new THREE.MeshStandardMaterial({
+  color: BISTRO_PALETTE.walnut,
+  roughness: 0.62,
+})
+const CHAIR_UPHOLSTERY_MATERIAL = new THREE.MeshStandardMaterial({
+  color: BISTRO_PALETTE.olive,
+  roughness: 0.88,
+})
 
 // =========================================================
 // CHAIR INSTANCING
@@ -47,18 +133,16 @@ function ChairSet({ placements }: ChairSetProps) {
       dummy.updateMatrix()
       seatMesh.setMatrixAt(index, dummy.matrix)
 
-      dummy.position.set(chair.position[0], 0.88, chair.position[2])
-      dummy.position.x += Math.sin(chair.rotation) * 0.27
-      dummy.position.z += Math.cos(chair.rotation) * 0.27
+      dummy.position.set(chair.position[0], 0, chair.position[2])
       dummy.rotation.set(0, chair.rotation, 0)
       dummy.updateMatrix()
       backMesh.setMatrixAt(index, dummy.matrix)
 
       const localLegOffsets = [
-        [-0.22, -0.22],
-        [-0.22, 0.22],
-        [0.22, -0.22],
-        [0.22, 0.22],
+        [-0.19, -0.18],
+        [-0.19, 0.18],
+        [0.19, -0.18],
+        [0.19, 0.18],
       ] as const
 
       localLegOffsets.forEach(([localX, localZ], legIndex) => {
@@ -66,7 +150,7 @@ function ChairSet({ placements }: ChairSetProps) {
         const rotatedZ = -localX * Math.sin(chair.rotation) + localZ * Math.cos(chair.rotation)
 
         dummy.position.set(chair.position[0] + rotatedX, 0.24, chair.position[2] + rotatedZ)
-        dummy.rotation.set(0, chair.rotation, 0)
+        dummy.rotation.set(localZ * 0.08, chair.rotation, -localX * 0.08)
         dummy.updateMatrix()
         legMesh.setMatrixAt(index * localLegOffsets.length + legIndex, dummy.matrix)
       })
@@ -84,26 +168,24 @@ function ChairSet({ placements }: ChairSetProps) {
     <>
       <instancedMesh
         ref={seatRef}
-        args={[undefined, undefined, placements.length]}
+        args={[CHAIR_SEAT_GEOMETRY, CHAIR_UPHOLSTERY_MATERIAL, placements.length]}
         castShadow
         receiveShadow
-      >
-        <boxGeometry args={[0.62, 0.13, 0.58]} />
-        <meshStandardMaterial color="#d9c9b2" roughness={0.72} />
-      </instancedMesh>
+        dispose={null}
+      />
       <instancedMesh
         ref={backRef}
-        args={[undefined, undefined, placements.length]}
+        args={[CHAIR_BACKREST_GEOMETRY, CHAIR_UPHOLSTERY_MATERIAL, placements.length]}
         castShadow
         receiveShadow
-      >
-        <boxGeometry args={[0.62, 0.68, 0.1]} />
-        <meshStandardMaterial color="#73513a" roughness={0.58} />
-      </instancedMesh>
-      <instancedMesh ref={legRef} args={[undefined, undefined, placements.length * 4]} castShadow>
-        <boxGeometry args={[0.055, 0.48, 0.055]} />
-        <meshStandardMaterial color="#4b3022" metalness={0.12} roughness={0.48} />
-      </instancedMesh>
+        dispose={null}
+      />
+      <instancedMesh
+        ref={legRef}
+        args={[CHAIR_LEG_GEOMETRY, CHAIR_WOOD_MATERIAL, placements.length * 4]}
+        castShadow
+        dispose={null}
+      />
     </>
   )
 }
@@ -167,78 +249,64 @@ function RestaurantTable({ table, status, selected, onSelect }: RestaurantTableP
       {table.shape === 'round' ? (
         <>
           <mesh
+            geometry={TABLETOP_GEOMETRIES.round}
+            material={TABLE_WOOD_MATERIAL}
             castShadow
             receiveShadow
             position={[0, tableTopY, 0]}
             onClick={handleClick}
             onPointerOver={handlePointerOver}
             onPointerOut={handlePointerOut}
-          >
-            <cylinderGeometry args={[dimensions.roundRadius, dimensions.roundRadius, 0.12, 40]} />
-            <meshStandardMaterial color="#70472f" roughness={0.4} />
-          </mesh>
-          <mesh castShadow position={[0, 0.39, 0]}>
-            <cylinderGeometry args={[0.12, 0.2, 0.68, 20]} />
-            <meshStandardMaterial color="#4c382a" metalness={0.3} roughness={0.42} />
-          </mesh>
-          <mesh castShadow position={[0, 0.08, 0]}>
-            <cylinderGeometry args={[0.38, 0.38, 0.1, 32]} />
-            <meshStandardMaterial color="#57402f" metalness={0.35} roughness={0.42} />
-          </mesh>
-          <mesh position={[0, tableTopY + 0.065, 0]}>
-            <cylinderGeometry args={[0.18, 0.18, 0.012, 28]} />
-            <meshStandardMaterial color="#d3a66e" metalness={0.52} roughness={0.35} />
-          </mesh>
+            dispose={null}
+          ></mesh>
+          <mesh
+            geometry={TABLE_PEDESTAL_GEOMETRY}
+            material={CHAIR_WOOD_MATERIAL}
+            castShadow
+            position={[0, 0.405, 0]}
+            dispose={null}
+          ></mesh>
+          <mesh
+            geometry={TABLE_BASE_GEOMETRY}
+            material={CHAIR_WOOD_MATERIAL}
+            castShadow
+            position={[0, 0.08, 0]}
+            dispose={null}
+          ></mesh>
         </>
       ) : (
         <>
           <mesh
+            geometry={
+              table.shape === 'square' ? TABLETOP_GEOMETRIES.square : TABLETOP_GEOMETRIES.rectangle
+            }
+            material={TABLE_WOOD_MATERIAL}
             castShadow
             receiveShadow
             position={[0, tableTopY, 0]}
             onClick={handleClick}
             onPointerOver={handlePointerOver}
             onPointerOut={handlePointerOut}
-          >
-            <boxGeometry args={[dimensions.width, 0.12, dimensions.depth]} />
-            <meshStandardMaterial color="#70472f" roughness={0.4} />
-          </mesh>
+            dispose={null}
+          ></mesh>
           {[-1, 1].flatMap((xSide) =>
             [-1, 1].map((zSide) => (
               <mesh
                 key={`${xSide}-${zSide}`}
+                geometry={TABLE_LEG_GEOMETRY}
+                material={CHAIR_WOOD_MATERIAL}
                 castShadow
                 position={[
                   xSide * (dimensions.width / 2 - 0.1),
                   0.37,
                   zSide * (dimensions.depth / 2 - 0.1),
                 ]}
-              >
-                <boxGeometry args={[0.1, 0.72, 0.1]} />
-                <meshStandardMaterial color="#4c382a" roughness={0.46} />
-              </mesh>
+                dispose={null}
+              ></mesh>
             )),
           )}
-          <mesh position={[0, tableTopY - 0.075, 0]}>
-            <boxGeometry args={[dimensions.width - 0.16, 0.025, dimensions.depth - 0.16]} />
-            <meshStandardMaterial color="#c19159" metalness={0.35} roughness={0.4} />
-          </mesh>
         </>
       )}
-
-      <mesh castShadow position={[0, tableTopY + 0.13, 0]}>
-        <cylinderGeometry args={[0.045, 0.06, 0.14, 12]} />
-        <meshStandardMaterial color="#a8733e" metalness={0.4} roughness={0.4} />
-      </mesh>
-      <mesh castShadow position={[0, tableTopY + 0.24, 0]}>
-        <sphereGeometry args={[0.1, 16, 12]} />
-        <meshStandardMaterial
-          color="#78916c"
-          emissive="#33452c"
-          emissiveIntensity={0.12}
-          roughness={0.85}
-        />
-      </mesh>
     </group>
   )
 }

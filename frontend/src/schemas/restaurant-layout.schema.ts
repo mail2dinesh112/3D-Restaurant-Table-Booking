@@ -1,7 +1,7 @@
 /**
  * Author                : DINESHKUMAR A
  * Created Date          : 01st DEC, 2026
- * Last Date Modified    : 01st DEC, 2026
+ * Last Date Modified    : 02nd DEC, 2026
  * Last Modified By      : DINESHKUMAR A
  * Description           : Runtime schema for the local restaurant scene layout.
  */
@@ -28,6 +28,7 @@ const boxColliderSchema = z.object({
   type: z.literal('box'),
   position: vector3Schema,
   size: vector3Schema,
+  collisionSize: vector3Schema.optional(),
 })
 
 const windowSchema = z.object({

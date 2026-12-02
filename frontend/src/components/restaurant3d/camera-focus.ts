@@ -339,7 +339,7 @@ export function findSafeFocusRoute(
   bounds: MovementBounds = restaurantMovementBounds,
 ): CameraRoute | null {
   const targets: Point2[] = []
-  const radii = [2.4, 2.8, 3.2]
+  const radii = [2.8, 3.2, 3.6]
 
   for (const radius of radii) {
     for (let step = 0; step < 16; step += 1) {

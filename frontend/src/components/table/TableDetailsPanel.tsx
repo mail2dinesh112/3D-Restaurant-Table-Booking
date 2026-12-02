@@ -1,7 +1,7 @@
 /**
  * Author                : DINESHKUMAR A
  * Created Date          : 01st DEC, 2026
- * Last Date Modified    : 01st DEC, 2026
+ * Last Date Modified    : 02nd DEC, 2026
  * Last Modified By      : DINESHKUMAR A
  * Description           : Non-modal right-side details panel for a selected table.
  */
@@ -39,7 +39,7 @@ export function TableDetailsPanel({
       aria-hidden={!isOpen}
       aria-labelledby="table-details-heading"
       aria-live="polite"
-      className={`fixed inset-y-0 right-0 z-30 flex w-full max-w-[390px] flex-col border-l border-white/10 bg-[#18130f]/95 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed inset-y-0 right-0 z-30 flex w-full max-w-[390px] flex-col overflow-y-auto overscroll-contain border-l border-[#EDE7DC]/15 bg-[#242824]/95 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isOpen
           ? 'pointer-events-auto translate-x-0 opacity-100'
           : 'pointer-events-none translate-x-full opacity-0'
@@ -50,10 +50,10 @@ export function TableDetailsPanel({
         <>
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#dda86a]">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#A68B59]">
                 Reservation details
               </p>
-              <h2 id="table-details-heading" className="font-display text-3xl text-[#f5ecdf]">
+              <h2 id="table-details-heading" className="font-display text-3xl text-[#F5F0E7]">
                 Table {table.tableNumber}
               </h2>
             </div>
@@ -61,7 +61,7 @@ export function TableDetailsPanel({
               type="button"
               onClick={onClose}
               aria-label="Close table details"
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-xl text-white/80 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-[#EDE7DC]/20 bg-white/5 text-xl text-[#EDE7DC]/80 transition hover:border-[#EDE7DC]/35 hover:bg-white/10 hover:text-[#F5F0E7]"
             >
               ×
             </button>
@@ -70,22 +70,22 @@ export function TableDetailsPanel({
           <div className="mt-8 flex flex-col gap-6">
             <TableStatusBadge status={availability} />
 
-            <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-3 border-y border-white/10 py-5">
-              <dt className="text-sm text-white/55">Seating</dt>
-              <dd className="text-right text-base font-medium text-[#f5ecdf]">
+            <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-3 border-y border-[#EDE7DC]/15 py-5">
+              <dt className="text-sm text-[#EDE7DC]/60">Seating</dt>
+              <dd className="text-right text-base font-medium text-[#F5F0E7]">
                 {table.capacity} seats
               </dd>
-              <dt className="text-sm text-white/55">Table ID</dt>
-              <dd className="break-all text-right font-mono text-[10px] text-white/65">
+              <dt className="text-sm text-[#EDE7DC]/60">Table ID</dt>
+              <dd className="break-all text-right font-mono text-[10px] text-[#EDE7DC]/70">
                 {table.id}
               </dd>
-              <dt className="text-sm text-white/55">Status</dt>
-              <dd className="text-right text-sm text-[#f5ecdf]">
+              <dt className="text-sm text-[#EDE7DC]/60">Status</dt>
+              <dd className="text-right text-sm text-[#F5F0E7]">
                 {TABLE_STATUS_STYLES[availability].label}
               </dd>
             </dl>
 
-            <p className="text-sm leading-relaxed text-white/70">
+            <p className="text-sm leading-relaxed text-[#EDE7DC]/75">
               {TABLE_STATUS_DESCRIPTIONS[availability]}
             </p>
 
@@ -100,7 +100,7 @@ export function TableDetailsPanel({
             {children}
           </div>
 
-          <p className="mt-auto border-t border-white/10 pt-5 text-[11px] leading-relaxed text-white/45">
+          <p className="mt-auto border-t border-[#EDE7DC]/15 pt-5 text-[11px] leading-relaxed text-[#EDE7DC]/50">
             Availability applies to the selected date, time and party size.
           </p>
         </>

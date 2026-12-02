@@ -1,7 +1,7 @@
 /**
  * Author                : DINESHKUMAR A
  * Created Date          : 01st DEC, 2026
- * Last Date Modified    : 01st DEC, 2026
+ * Last Date Modified    : 02nd DEC, 2026
  * Last Modified By      : DINESHKUMAR A
  * Description           : Tests live availability API parsing and request construction.
  */
@@ -10,6 +10,7 @@ import { AxiosHeaders } from 'axios'
 import type { AxiosResponse } from 'axios'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { restaurantLayout } from '@/config/restaurant-layout'
 import { apiClient } from '@/services/api-client'
 import { getTableAvailability } from '@/services/table-availability.service'
 import type { ApiEnvelope } from '@/types/api'
@@ -86,6 +87,47 @@ describe('live table availability service', () => {
       },
     ])
     expect(availability.restaurant.timezone).toBe('Asia/Kolkata')
+  })
+
+  it('uses configured transforms for known tables while retaining live availability', async () => {
+    const apiTable = responseData.tables.at(0)
+    const layoutTable = restaurantLayout.tables.find((table) => table.tableNumber === 'T01')
+
+    if (!apiTable || !layoutTable) {
+      throw new Error('Expected T01 in the API fixture and restaurant layout.')
+    }
+
+    vi.spyOn(apiClient, 'get').mockResolvedValue(
+      axiosResponse<ApiEnvelope<unknown>>({
+        message: 'Availability loaded.',
+        data: {
+          ...responseData,
+          tables: [
+            {
+              ...apiTable,
+              id: layoutTable.id,
+              table_number: layoutTable.tableNumber,
+              capacity: layoutTable.capacity,
+              shape: layoutTable.shape,
+              position: [-3, 0, -2],
+              rotation: 1.2,
+              status: 'HELD',
+            },
+          ],
+        },
+      }),
+    )
+
+    const availability = await getTableAvailability(request)
+
+    expect(availability.tables).toMatchObject([
+      {
+        id: layoutTable.id,
+        position: layoutTable.position,
+        rotation: layoutTable.rotation,
+        status: 'HELD',
+      },
+    ])
   })
 
   it('rejects an invalid API status instead of defaulting to a mock value', async () => {
