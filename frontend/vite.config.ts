@@ -13,6 +13,11 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  // GitHub Pages project sites are served from /<repository-name>/.
+  // This must match https://mail2dinesh112.github.io/3D-Restaurant-Table-Booking/
+  // so bundled JS, CSS and any static assets resolve under the sub-path.
+  base: '/3D-Restaurant-Table-Booking/',
+
   plugins: [react(), tailwindcss()],
 
   resolve: {

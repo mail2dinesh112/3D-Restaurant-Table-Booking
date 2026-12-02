@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Dining · Redirecting…</title>
+    <script>
+      // GitHub Pages SPA fallback for createBrowserRouter deep links such as
+      // /explore, /cancel and /confirmation/<reference>.
+      // GitHub Pages serves this file for unknown paths but keeps the URL,
+      // so stash that URL and navigate to the site root where index.html runs.
+      ;(function () {
+        var base = '/3D-Restaurant-Table-Booking/'
+        var key = 'gh-pages-spa-redirect'
+        var target = window.location.pathname + window.location.search + window.location.hash
+        if (target.indexOf(base) !== 0) target = base
+        try {
+          window.sessionStorage.setItem(key, target)
+        } catch (error) {
+          // Storage can be unavailable; the root page still loads.
+        }
+        window.location.replace(base)
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>This application requires JavaScript to run.</noscript>
+    <p>Redirecting to Urban Dining…</p>
+  </body>
+</html>

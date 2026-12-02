@@ -78,8 +78,10 @@ connection check uses `/health`.
 
 ## Production configuration
 
-No hosting provider is assumed and no deployment is performed by this repository workflow. Before
-deployment:
+The prepared target is GitHub Pages (frontend) plus Render (backend), with GitHub Actions for build,
+deployment and a best-effort keep-alive ping. Every step that must still be performed in a dashboard
+is documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Nothing is deployed automatically by
+editing files alone. Before deployment:
 
 - Set `APP_ENV=production`, `APP_RELOAD=false`, and `IS_SWAGGER_ENABLED=false`.
 - Set `APP_HOST` for the chosen runtime. If a reverse proxy is used, set
@@ -119,6 +121,7 @@ and a shared rate-limit strategy if running multiple workers.
 
 ## Documentation
 
+- [Production deployment guide](docs/DEPLOYMENT.md)
 - [Frontend setup and architecture](frontend/README.md)
 - [Reservation API contract](docs/PHASE-4-API.md)
 - [PRD amendments and resolved decisions](docs/PRD-AMENDMENTS.md)

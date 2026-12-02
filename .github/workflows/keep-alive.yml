@@ -1,0 +1,69 @@
+name: Keep Render backend warm
+
+# Best-effort keep-alive only. Render Free web services spin down after
+# 15 minutes without inbound traffic, and a wake-up takes about a minute.
+# Render's own health checks do NOT wake a spun-down service, so an external
+# request is required. GitHub Actions schedules can be delayed, so this is
+# not an uptime guarantee. See docs/DEPLOYMENT.md for limitations.
+
+on:
+  schedule:
+    # Every 14 minutes (inside Render's 15-minute idle window).
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: render-keep-alive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Validate backend base URL
+        env:
+          BACKEND_BASE_URL: ${{ vars.BACKEND_BASE_URL }}
+        run: |
+          if [ -z "$BACKEND_BASE_URL" ]; then
+            echo "::error::Repository variable BACKEND_BASE_URL is not set. Set it to https://<service>.onrender.com (no path)."
+            exit 1
+          fi
+
+      - name: Request /health
+        env:
+          BACKEND_BASE_URL: ${{ vars.BACKEND_BASE_URL }}
+        run: |
+          set -o pipefail
+          url="${BACKEND_BASE_URL%/}/health"
+          echo "GET $url"
+
+          # GitHub Actions uses bash -e; disable it around curl so a network
+          # failure can be reported explicitly instead of aborting silently.
+          set +e
+          http_code="$(curl --silent --show-error --location --max-time 15 \
+            --output /tmp/health-response.json --write-out '%{http_code}' "$url")"
+          curl_status=$?
+          set -e
+
+          echo "HTTP status: $http_code"
+          echo "Response body:"
+          cat /tmp/health-response.json 2>/dev/null || true
+          echo
+
+          if [ "$curl_status" -ne 0 ]; then
+            echo "::error::Health request failed for $url (curl exit $curl_status). Backend may be unreachable or still starting."
+            exit 1
+          fi
+
+          if [ -z "$http_code" ] || [ "$http_code" -lt 200 ] || [ "$http_code" -ge 300 ]; then
+            echo "::error::Unexpected health status '$http_code' from $url. Expected 2xx."
+            exit 1
+          fi
+
+          if ! grep -Eq '"status"[[:space:]]*:[[:space:]]*"ok"' /tmp/health-response.json; then
+            echo "::error::Health endpoint did not report status=ok. Check database connectivity."
+            exit 1
+          fi
+
+          echo "Health check passed: $url is reachable and healthy."

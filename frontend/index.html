@@ -9,6 +9,25 @@
     />
     <meta name="theme-color" content="#0b0908" />
     <title>Urban Dining · 3D Table Booking</title>
+    <script>
+      // GitHub Pages has no native SPA rewrite. public/404.html stores the
+      // originally requested deep link, then redirects to the site root.
+      // Restore it here before React Router reads window.location.
+      ;(function () {
+        var base = '/3D-Restaurant-Table-Booking/'
+        var key = 'gh-pages-spa-redirect'
+        try {
+          var target = window.sessionStorage.getItem(key)
+          if (!target) return
+          window.sessionStorage.removeItem(key)
+          if (target.indexOf(base) !== 0) return
+          // Keep the leading slash so the path is relative to the basename.
+          window.history.replaceState(null, '', target.slice(base.length - 1))
+        } catch (error) {
+          // Storage can be unavailable (private mode); ignore and boot normally.
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

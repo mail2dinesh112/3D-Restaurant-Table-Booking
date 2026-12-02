@@ -1,0 +1,63 @@
+# Render Blueprint for the existing FastAPI backend.
+# Create the Blueprint in the Render dashboard from this file (backend/render.yaml).
+# No secrets are stored here: database values are prompted for in the dashboard
+# with `sync: false` and must never be committed.
+
+services:
+  - type: web
+    name: restaurant-table-booking-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    region: oregon
+    branch: main
+
+    buildCommand: pip install -r requirements.txt
+    # main.py is a local launcher only. The ASGI app lives in api/common/router.py.
+    # PORT is injected by Render; never hardcode it.
+    startCommand: uvicorn api.common.router:app --host 0.0.0.0 --port $PORT
+
+    # Existing database-aware endpoint in api/common/router.py.
+    healthCheckPath: /health
+
+    # Only rebuild the backend when backend files change.
+    buildFilter:
+      paths:
+        - backend/**
+
+    envVars:
+      # Fully qualified version; Render ignores runtime.txt and uses
+      # PYTHON_VERSION / .python-version instead.
+      - key: PYTHON_VERSION
+        value: '3.12.11'
+
+      - key: APP_ENV
+        value: production
+
+      - key: IS_SWAGGER_ENABLED
+        value: 'false'
+
+      # Exact origin only. No wildcard. The CORS Origin header is scheme+host,
+      # so the GitHub Pages repository path is intentionally not included.
+      - key: CORS_ALLOW_ORIGINS
+        value: https://mail2dinesh112.github.io
+
+      # Required by api/common/session.py. Values are entered in the Render
+      # dashboard and supplied to the process at runtime.
+      - key: DATABASE_NAME
+        sync: false
+      - key: DATABASE_HOST
+        sync: false
+      - key: DATABASE_PORT
+        value: '5432'
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+
+      # TLS settings for the existing PostgreSQL connection. Set to empty
+      # strings in the dashboard if your provider does not require them.
+      - key: DATABASE_SSLMODE
+        sync: false
+      - key: DATABASE_CHANNEL_BINDING
+        sync: false

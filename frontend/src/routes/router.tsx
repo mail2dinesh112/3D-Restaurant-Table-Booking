@@ -52,4 +52,9 @@ export const appRoutes: RouteObject[] = [
 // ROUTER
 // =========================================================
 
-export const router = createBrowserRouter(appRoutes)
+// Vite's BASE_URL is '/' in local development and
+// '/3D-Restaurant-Table-Booking/' in the GitHub Pages production build.
+// The basename keeps route definitions unchanged while matching the sub-path.
+export const router = createBrowserRouter(appRoutes, {
+  basename: import.meta.env.BASE_URL,
+})
